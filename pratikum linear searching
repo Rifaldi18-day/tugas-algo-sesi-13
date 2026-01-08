@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class MiniChallengePratikum {
+    public static void main(String[] args) {
+        String[] nim = {"2025", "2024", "2023", "2022", "2021"};
+        String[] nama = {"ripal", "hafidz", "defa", "marisa", "salwa202"};
+
+        Scanner input = new Scanner(System.in);
+        System.out.println("=== Program Pencarian Mahasiswa ===");
+        System.out.print("Masukkan Nama atau NIM yang ingin dicari: ");
+        String target = input.nextLine();
+
+        boolean ditemukan = false;
+        int perbandingan = 0;
+        int simpanIndeks = -1; 
+
+        for (int i = 0; i < nama.length; i++) {
+            perbandingan++; 
+            
+            if (nim[i].equalsIgnoreCase(target) || nama[i].equalsIgnoreCase(target)) {
+                ditemukan = true;
+                simpanIndeks = i;
+                break;
+            }
+        }
+
+        System.out.println("\n-----------------------------");
+        if (ditemukan) {
+            System.out.println("Status             : Mahasiswa Ditemukan!");
+            System.out.println("Posisi Indeks      : " + simpanIndeks);
+            System.out.println("NIM                : " + nim[simpanIndeks]);
+            System.out.println("Nama               : " + nama[simpanIndeks]);
+        } else {
+            System.out.println("Status             : Mahasiswa Tidak Ditemukan");
+        }
+        System.out.println("Jumlah Perbandingan: " + perbandingan);
+        System.out.println("-----------------------------");
+    }
+}
